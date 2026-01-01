@@ -1,0 +1,10 @@
+bin/
+obj/
+.vscode/
+.idea/
+*.user
+bin/
+obj/
+.vscode/
+.idea/
+*.user

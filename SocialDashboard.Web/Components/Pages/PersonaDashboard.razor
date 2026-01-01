@@ -1,0 +1,64 @@
+@page "/persona/{Id}"
+@using SocialDashboard.Core.Interfaces
+@using SocialDashboard.Core.Models
+@using SocialDashboard.Web.Components.Shared
+@inject IDashboardService DashboardService
+@inject NavigationManager Navigation
+
+<PageTitle>Persona Dashboard</PageTitle>
+
+<div class="container">
+    <button class="btn btn-outline-primary mb-3" @onclick="GoBack">&larr; Back to Main</button>
+
+    @if (_persona == null)
+    {
+        <p><em>Loading persona...</em></p>
+    }
+    else
+    {
+        <div class="card mb-4 border-primary">
+            <div class="card-body">
+                <h2 class="card-title">Dashboard for: @_persona.Name</h2>
+                <p class="card-text">@_persona.Description</p>
+            </div>
+        </div>
+
+        <h3>Relevant Topics for this Persona</h3>
+        <div class="row">
+            @foreach (var topic in _relevantTopics)
+            {
+                <div class="col-md-6">
+                    <TopicCard Topic="@topic" />
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter]
+    public string Id { get; set; } = string.Empty;
+
+    private Persona? _persona;
+    private List<Topic> _relevantTopics = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var personas = await DashboardService.GetPersonasAsync();
+        _persona = personas.FirstOrDefault(p => p.Id == Id);
+
+        if (_persona != null)
+        {
+            var allTopics = await DashboardService.GetTopicsByPersonaAsync();
+            if (allTopics.ContainsKey(_persona.Id))
+            {
+                _relevantTopics = allTopics[_persona.Id];
+            }
+        }
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

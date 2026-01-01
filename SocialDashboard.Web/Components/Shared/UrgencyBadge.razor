@@ -1,0 +1,17 @@
+@using SocialDashboard.Core.Models
+
+<span class="badge @BadgeClass">@Urgency</span>
+
+@code {
+    [Parameter]
+    public UrgencyLevel Urgency { get; set; }
+
+    private string BadgeClass => Urgency switch
+    {
+        UrgencyLevel.Low => "bg-success",
+        UrgencyLevel.Medium => "bg-info text-dark",
+        UrgencyLevel.High => "bg-warning text-dark",
+        UrgencyLevel.Critical => "bg-danger",
+        _ => "bg-secondary"
+    };
+}

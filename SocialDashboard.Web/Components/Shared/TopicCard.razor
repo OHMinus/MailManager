@@ -1,0 +1,22 @@
+@using SocialDashboard.Core.Models
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="card-title mb-0">@Topic.Title</h5>
+            <UrgencyBadge Urgency="@Topic.Urgency" />
+        </div>
+        <p class="card-text">@Topic.Summary</p>
+        <div class="d-flex flex-wrap gap-1">
+            @foreach (var tag in Topic.RelatedTags)
+            {
+                <span class="badge rounded-pill bg-light text-dark border">@tag</span>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Topic Topic { get; set; } = new();
+}
