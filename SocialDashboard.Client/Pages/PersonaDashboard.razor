@@ -1,0 +1,68 @@
+@page "/persona/{Id}"
+@using SocialDashboard.Core.Interfaces
+@using SocialDashboard.Core.Models
+@using SocialDashboard.Client.Components.Shared
+@inject IDashboardService DashboardService
+@inject NavigationManager Navigation
+
+<PageTitle>Persona Dashboard</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large">
+    <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="GoBack" Class="mb-4" StartIcon="@Icons.Material.Filled.ArrowBack">Back to Main</MudButton>
+
+    @if (_persona == null)
+    {
+         <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    }
+    else
+    {
+        <MudCard Class="mb-4 border-primary" Elevation="4">
+            <MudCardHeader>
+                <CardHeaderContent>
+                     <MudText Typo="Typo.h4">Dashboard for: @_persona.Name</MudText>
+                </CardHeaderContent>
+            </MudCardHeader>
+            <MudCardContent>
+                <MudText Typo="Typo.body1">@_persona.Description</MudText>
+            </MudCardContent>
+        </MudCard>
+
+        <MudText Typo="Typo.h5" Class="mb-3">Relevant Topics for this Persona</MudText>
+        <MudGrid>
+            @foreach (var topic in _relevantTopics)
+            {
+                <MudItem xs="12" sm="6">
+                    <TopicCard Topic="@topic" />
+                </MudItem>
+            }
+        </MudGrid>
+    }
+</MudContainer>
+
+@code {
+    [Parameter]
+    public string Id { get; set; } = string.Empty;
+
+    private Persona? _persona;
+    private List<Topic> _relevantTopics = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var personas = await DashboardService.GetPersonasAsync();
+        _persona = personas.FirstOrDefault(p => p.Id == Id);
+
+        if (_persona != null)
+        {
+            var allTopics = await DashboardService.GetTopicsByPersonaAsync();
+            if (allTopics.ContainsKey(_persona.Id))
+            {
+                _relevantTopics = allTopics[_persona.Id];
+            }
+        }
+    }
+
+    private void GoBack()
+    {
+        Navigation.NavigateTo("/");
+    }
+}

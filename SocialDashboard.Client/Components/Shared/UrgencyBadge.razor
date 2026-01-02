@@ -1,0 +1,17 @@
+@using SocialDashboard.Core.Models
+
+<MudChip T="string" Color="@Color" Size="Size.Small" Variant="Variant.Filled">@Urgency</MudChip>
+
+@code {
+    [Parameter]
+    public UrgencyLevel Urgency { get; set; }
+
+    private Color Color => Urgency switch
+    {
+        UrgencyLevel.Low => Color.Success,
+        UrgencyLevel.Medium => Color.Info,
+        UrgencyLevel.High => Color.Warning,
+        UrgencyLevel.Critical => Color.Error,
+        _ => Color.Default
+    };
+}

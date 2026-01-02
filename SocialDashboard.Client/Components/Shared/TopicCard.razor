@@ -1,0 +1,26 @@
+@using SocialDashboard.Core.Models
+
+<MudCard Elevation="3" Class="mb-4">
+    <MudCardHeader>
+        <CardHeaderContent>
+            <MudText Typo="Typo.h6">@Topic.Title</MudText>
+        </CardHeaderContent>
+        <CardHeaderActions>
+            <UrgencyBadge Urgency="@Topic.Urgency" />
+        </CardHeaderActions>
+    </MudCardHeader>
+    <MudCardContent>
+        <MudText Typo="Typo.body2">@Topic.Summary</MudText>
+        <div class="mt-2">
+             @foreach (var tag in Topic.RelatedTags)
+            {
+                <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">@tag</MudChip>
+            }
+        </div>
+    </MudCardContent>
+</MudCard>
+
+@code {
+    [Parameter]
+    public Topic Topic { get; set; } = new();
+}
